@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QRDEX – Free QR Code Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn any text, link or small picture into a beautiful QR code. Free, fast, no sign-up.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f3f4ff;--muted:#a3a7c7;--a:#7c5cff;--b:#00d4ff;--c:#ff5ca8}
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:480px;height:480px;border-radius:50%;filter:blur(110px);opacity:.45;z-index:-1}
+body::before{background:var(--a);top:-140px;left:-120px}
+body::after{background:var(--c);bottom:-160px;right:-120px;opacity:.3}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 50px}
+nav{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:20px}
+nav span span{background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{text-align:center;margin:44px 0 34px}
+.hero h1{font-size:clamp(30px,6vw,52px);font-weight:800;line-height:1.15}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:12px;font-size:16px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabs{display:flex;background:rgba(0,0,0,.3);border-radius:14px;padding:5px;margin-bottom:18px}
+.tab{flex:1;border:0;background:none;color:var(--muted);padding:11px;border-radius:10px;font:600 14px Poppins,sans-serif;cursor:pointer;transition:.2s}
+.tab.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.4)}
+textarea{width:100%;min-height:130px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px;font:15px Poppins,sans-serif;resize:vertical;outline:none}
+textarea:focus{border-color:var(--a)}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:30px 14px;text-align:center;cursor:pointer;color:var(--muted);transition:.2s}
+.drop:hover{border-color:var(--b);color:var(--text)}
+.drop input{display:none}.drop b{display:block;font-size:34px;margin-bottom:6px}
+#prev{display:none;width:84px;height:84px;object-fit:cover;border-radius:14px;margin:14px auto 0;border:2px solid var(--line)}
+.sec{margin-top:20px}
+.sec h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 16px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--text);font:500 13px Poppins,sans-serif;cursor:pointer;transition:.2s}
+.chip.on{background:var(--text);color:#111;border-color:var(--text)}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.2s}
+.sw.on{border-color:#fff;transform:scale(1.12)}
+.pick{display:flex;gap:14px;align-items:center;margin-top:12px;color:var(--muted);font-size:13px}
+.pick input[type=color]{width:38px;height:30px;border:0;background:none;padding:0;vertical-align:middle}
+input[type=range]{width:100%;accent-color:var(--a)}
+.out{text-align:center;position:sticky;top:18px;align-self:start}
+.frame{background:#fff;border-radius:20px;padding:14px;display:inline-block;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+canvas{display:block;width:100%;max-width:300px;height:auto;border-radius:8px}
+.msg{color:var(--muted);font-size:13px;margin:14px 0 4px;min-height:20px}
+.btn{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;font:700 16px Poppins,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--c));box-shadow:0 10px 26px rgba(255,92,168,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;letter-spacing:.2em}
+footer b{background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo">▦</div><span>QR<span>DEX</span></span></nav>
+  <div class="hero">
+    <h1>Turn anything into a <em>QR code</em></h1>
+    <p>Text, link ba chhoto picture – kono sign-up chhara, free.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab on" id="tText">✍️ Text / Link</button>
+        <button class="tab" id="tImg">🖼️ Picture</button>
+      </div>
+      <div id="pText"><textarea id="txt" placeholder="https://example.com  ba  jai khushi likhun…"></textarea></div>
+      <div id="pImg" style="display:none">
+        <label class="drop"><b>📤</b>Chobi select korun<input type="file" id="file" accept="image/*"></label>
+        <img id="prev" alt="">
+        <p class="msg">Chobi chhoto kore QR e vora hoy. Logo / icon e bhalo kaj kore.</p>
+      </div>
+
+      <div class="sec"><h3>Style</h3>
+        <div class="chips" id="styles">
+          <button class="chip on" data-v="square">Square</button>
+          <button class="chip" data-v="round">Rounded</button>
+          <button class="chip" data-v="dot">Dots</button>
+        </div>
+      </div>
+
+      <div class="sec"><h3>Color</h3>
+        <div class="chips" id="swatches"></div>
+        <div class="pick">
+          <label>Custom <input type="color" id="fg" value="#111111"></label>
+          <label>Background <input type="color" id="bg" value="#ffffff"></label>
+        </div>
+      </div>
+
+      <div class="sec"><h3>Download size</h3>
+        <input type="range" id="size" min="300" max="1000" step="100" value="600">
+      </div>
+    </div>
+
+    <div class="card out">
+      <div class="frame"><canvas id="cv" width="600" height="600"></canvas></div>
+      <p class="msg" id="msg">QR code ekhane dekha jabe</p>
+      <button class="btn" id="dl" disabled>⬇ Download PNG</button>
+    </div>
+  </div>
+  <footer>MADE BY <b>SAYAN</b></footer>
+</div>
+
+<script>
+var mode='text',imgData='',style='square';
+var $=function(i){return document.getElementById(i)};
+try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];}catch(e){}
+
+var colors=['#111111','#5b3df5','#0077ff','#00a86b','#e11d48','#f59e0b'];
+colors.forEach(function(c,i){
+  var s=document.createElement('button');s.className='sw'+(i===0?' on':'');s.style.background=c;
+  s.onclick=function(){$('fg').value=c;document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});s.classList.add('on');render();};
+  $('swatches').appendChild(s);
+});
+
+function setMode(m){
+  mode=m;
+  $('tText').classList.toggle('on',m==='text');$('tImg').classList.toggle('on',m==='img');
+  $('pText').style.display=m==='text'?'':'none';$('pImg').style.display=m==='img'?'':'none';
+  render();
+}
+$('tText').onclick=function(){setMode('text')};
+$('tImg').onclick=function(){setMode('img')};
+$('styles').onclick=function(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  style=b.dataset.v;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});render();
+};
+
+function makeQR(data){
+  var levels=['M','L'];
+  for(var i=0;i<levels.length;i++){
+    try{var q=qrcode(0,levels[i]);q.addData(data);q.make();return q;}catch(e){}
+  }
+  return null;
+}
+
+function render(){
+  var data=mode==='text'?$('txt').value:imgData;
+  var cv=$('cv'),ctx=cv.getContext('2d'),s=+$('size').value;
+  cv.width=cv.height=s;
+  ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,s,s);
+  if(!data){$('dl').disabled=true;$('msg').textContent='QR code ekhane dekha jabe';return;}
+  var qr=makeQR(data);
+  if(!qr){$('dl').disabled=true;$('msg').textContent='Data onek boro – choto text ba choto chobi din.';return;}
+  var n=qr.getModuleCount(),pad=3,cell=s/(n+pad*2);
+  ctx.fillStyle=$('fg').value;
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+    if(!qr.isDark(r,c))continue;
+    var x=(c+pad)*cell,y=(r+pad)*cell;
+    if(style==='dot'){ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*.46,0,7);ctx.fill();}
+    else if(style==='round'&&ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,cell+.5,cell+.5,cell*.35);ctx.fill();}
+    else ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(cell)+1,Math.ceil(cell)+1);
+  }
+  $('dl').disabled=false;$('msg').textContent='✅ Ready! Phone camera diye scan kore dekhun.';
+}
+
+$('file').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  var img=new Image();
+  img.onload=function(){
+    var size=96,quality=.5,out='';
+    for(var i=0;i<12;i++){
+      var c=document.createElement('canvas'),k=Math.min(1,size/Math.max(img.width,img.height));
+      c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL('image/jpeg',quality);
+      if(out.length<1800)break;
+      size=Math.round(size*.8);quality=Math.max(.2,quality-.05);
+    }
+    imgData=out;$('prev').src=out;$('prev').style.display='block';render();
+  };
+  img.src=URL.createObjectURL(f);
+};
+
+['txt','fg','bg','size'].forEach(function(id){$(id).addEventListener('input',render)});
+$('dl').onclick=function(){var a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download='qrdex.png';a.click();};
+render();
+</script>
+</body>
+</html>
